@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Header } from "@/components/Header";
-import { ArrowRight, ShieldCheck, Zap, HeartPulse } from "lucide-react";
+import { ArrowRight, ShieldCheck, Zap, HeartPulse, Stethoscope } from "lucide-react";
 import { motion } from "framer-motion";
 
 // Features data
