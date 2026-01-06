@@ -1,18 +1,57 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, timestamp, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+// === TABLE DEFINITIONS ===
+// We'll store report history for reference, even if the main logic is via webhook
+export const reports = pgTable("reports", {
+  id: serial("id").primaryKey(),
+  mode: text("mode").notNull(), // 'patient' | 'clinician'
+  reportText: text("report_text").notNull(),
+  language: text("language").default("en").notNull(),
+  // Store the analysis result if needed
+  analysisResult: jsonb("analysis_result"),
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+// === SCHEMAS ===
+export const insertReportSchema = createInsertSchema(reports).omit({ 
+  id: true, 
+  createdAt: true,
+  analysisResult: true 
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+// === EXPLICIT TYPES ===
+export type Report = typeof reports.$inferSelect;
+export type InsertReport = z.infer<typeof insertReportSchema>;
+
+// Request payload for the analysis
+export type AnalyzeReportRequest = {
+  mode: "patient" | "clinician";
+  report_text: string;
+  language: string;
+};
+
+// Expected response structure from the webhook/analysis
+// We define this so the frontend knows what to render
+export type AnalysisResponse = {
+  // Common fields
+  mode: "patient" | "clinician";
+  
+  // Patient Mode Fields
+  simpleExplanation?: string;
+  whatItMeans?: string;
+  questionsForDoctor?: string[];
+  redFlags?: string[]; // Warnings
+  
+  // Clinician Mode Fields
+  summaryBullets?: string[];
+  criticalValues?: string[];
+  suggestedNextSteps?: string[];
+  
+  // Citations (Common)
+  citations?: {
+    source: string;
+    link: string;
+  }[];
+};

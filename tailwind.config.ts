@@ -83,8 +83,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["var(--font-sans)"],
-        serif: ["var(--font-serif)"],
+        sans: ["Inter", "sans-serif"],
+        display: ["DM Sans", "sans-serif"],
         mono: ["var(--font-mono)"],
       },
       keyframes: {
