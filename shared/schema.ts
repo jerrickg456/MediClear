@@ -53,5 +53,35 @@ export type AnalysisResponse = {
   citations?: {
     source: string;
     link: string;
+    trustScore?: "clinical-guideline" | "medical-literature" | "textbook" | "general";
   }[];
+  
+  // Visualization Data
+  healthScore?: {
+    score: number; // 0-100
+    category: "excellent" | "good" | "fair" | "poor";
+    insights: string[];
+    riskLevel?: "low" | "moderate" | "high"; // Criticality heatmap
+  };
+  
+  labValues?: {
+    name: string;
+    value: number;
+    unit: string;
+    normalRange: { min: number | null; max: number | null };
+    status: "normal" | "high" | "low";
+    whyItMatters?: string; // Explain-Why Mode
+  }[];
+  
+  affectedAreas?: {
+    area: "head" | "chest" | "abdomen" | "heart" | "lungs" | "liver" | "kidneys" | "blood" | "bones" | "nervous-system" | "immune-system" | "digestive-system" | "cardiovascular" | "respiratory" | "endocrine" | "urinary" | "musculoskeletal" | "mental-health" | "general";
+    status: "normal" | "concern" | "critical";
+    finding: string;
+    whyItMatters?: string; // Explain-Why Mode
+  }[];
+  
+  // New Advanced Features
+  complexityScore?: number; // 1-10 for adaptive reasoning
+  uncertainties?: string[]; // AI uncertainty awareness
+  reasoning?: string; // Transparent AI reasoning
 };

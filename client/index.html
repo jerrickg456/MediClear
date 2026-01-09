@@ -3,13 +3,227 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="/medical-favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fira+Code:wght@300..700&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Oxanium:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --ignite-bg: #020617;
+        --ignite-surface: rgba(15, 23, 42, 0.85);
+        --ignite-accent: #22d3ee;
+        --ignite-accent-soft: rgba(34, 211, 238, 0.18);
+        --ignite-ring: rgba(56, 189, 248, 0.25);
+        --ignite-text-main: #e5e7eb;
+        --ignite-text-subtle: #64748b;
+      }
+
+      #loading-screen {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2.5rem 1.5rem;
+        background:
+          radial-gradient(circle at top, rgba(56, 189, 248, 0.18), transparent 55%),
+          radial-gradient(circle at bottom, rgba(59, 130, 246, 0.18), transparent 55%),
+          radial-gradient(circle at center, #020617, #000212 65%);
+        color: var(--ignite-text-main);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+        z-index: 9999;
+        transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+      }
+
+      #loading-screen::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+            rgba(148, 163, 184, 0.06) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            90deg,
+            rgba(148, 163, 184, 0.06) 1px,
+            transparent 1px
+          );
+        background-size: 32px 32px;
+        opacity: 0.6;
+        pointer-events: none;
+      }
+
+      #loading-screen.fade-out {
+        opacity: 0;
+        transform: scale(0.99);
+        pointer-events: none;
+      }
+
+      .loading-card {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.75rem;
+        padding: 2.75rem 3.25rem 3rem;
+        border-radius: 1.5rem;
+        background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), transparent 55%),
+          radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.2), transparent 55%),
+          var(--ignite-surface);
+        box-shadow:
+          0 40px 120px rgba(15, 23, 42, 0.95),
+          0 0 0 1px rgba(148, 163, 184, 0.25);
+        backdrop-filter: blur(24px) saturate(160%);
+        max-width: 560px;
+        width: 100%;
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+        animation: cardIn 600ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+      }
+
+      .loading-card::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(135deg, rgba(34, 211, 238, 0.6), rgba(59, 130, 246, 0.6));
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0.45;
+        pointer-events: none;
+      }
+
+      .loading-logo {
+        width: 340px;
+        max-width: 100%;
+        filter: drop-shadow(0 18px 45px rgba(15, 23, 42, 0.85));
+        animation: floatLogo 3.5s ease-in-out infinite;
+      }
+
+      .loading-ring {
+        position: relative;
+        width: 80px;
+        height: 80px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at center, rgba(8, 47, 73, 0.9), transparent 60%);
+        box-shadow:
+          0 0 0 1px var(--ignite-ring),
+          0 0 32px rgba(34, 211, 238, 0.4);
+      }
+
+      .loading-spinner {
+        width: 64px;
+        height: 64px;
+        border-radius: 999px;
+        border: 3px solid rgba(148, 163, 184, 0.25);
+        border-top-color: var(--ignite-accent);
+        border-right-color: rgba(56, 189, 248, 0.6);
+        animation: spin 850ms linear infinite;
+        box-shadow: 0 0 24px var(--ignite-accent-soft);
+      }
+
+      .loading-metadata {
+        text-align: center;
+      }
+
+      .loading-title {
+        font-size: 1.25rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ignite-text-main);
+        font-weight: 600;
+      }
+
+      .loading-subtext {
+        margin-top: 0.85rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--ignite-text-main);
+      }
+
+      .loading-footer {
+        margin-top: 0.9rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(191, 219, 254, 0.9);
+      }
+
+      @keyframes cardIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes floatLogo {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-6px) scale(1.01);
+        }
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .loading-card {
+          padding: 2.1rem 1.75rem 2.3rem;
+          border-radius: 1.25rem;
+        }
+
+        .loading-logo {
+          width: 260px;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="loading-screen">
+      <div class="loading-card">
+        <img src="/ai-ignite-logo.png" onerror="this.src='/ai-ignite-logo.svg'" alt="AI Ignite" class="loading-logo" />
+        <div class="loading-ring">
+          <div class="loading-spinner"></div>
+        </div>
+        <div class="loading-metadata">
+          <div class="loading-title">Preparing your workspace</div>
+          <div class="loading-subtext">Spinning up the AI Ignite dashboard. This will only take a moment.</div>
+          <div class="loading-footer">National Gen AI Hackathon · All Ignite</div>
+        </div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      window.addEventListener('load', () => {
+        const loadingScreen = document.getElementById('loading-screen');
+        setTimeout(() => {
+          loadingScreen.classList.add('fade-out');
+          setTimeout(() => {
+            loadingScreen.remove();
+          }, 4000);
+        }, 4000);
+      });
+    </script>
   </body>
 </html>

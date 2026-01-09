@@ -29,8 +29,35 @@ const analysisResponseSchema = z.object({
   suggestedNextSteps: z.array(z.string()).optional(),
   citations: z.array(z.object({
     source: z.string(),
-    link: z.string()
-  })).optional()
+    link: z.string(),
+    trustScore: z.enum(["clinical-guideline", "medical-literature", "textbook", "general"]).optional()
+  })).optional(),
+  healthScore: z.object({
+    score: z.number(),
+    category: z.enum(["excellent", "good", "fair", "poor"]),
+    insights: z.array(z.string()),
+    riskLevel: z.enum(["low", "moderate", "high"]).optional()
+  }).optional(),
+  labValues: z.array(z.object({
+    name: z.string(),
+    value: z.number(),
+    unit: z.string(),
+    normalRange: z.object({
+      min: z.number().nullable(),
+      max: z.number().nullable(),
+    }),
+    status: z.enum(["normal", "high", "low"]),
+    whyItMatters: z.string().optional()
+  })).optional(),
+  affectedAreas: z.array(z.object({
+    area: z.enum(["head", "chest", "abdomen", "heart", "lungs", "liver", "kidneys", "blood", "bones", "nervous-system", "immune-system", "digestive-system", "cardiovascular", "respiratory", "endocrine", "urinary", "musculoskeletal", "mental-health", "general"]),
+    status: z.enum(["normal", "concern", "critical"]),
+    finding: z.string(),
+    whyItMatters: z.string().optional()
+  })).optional(),
+  complexityScore: z.number().optional(),
+  uncertainties: z.array(z.string()).optional(),
+  reasoning: z.string().optional()
 });
 
 // ============================================
@@ -58,6 +85,27 @@ export const api = {
       path: '/api/reports',
       responses: {
         200: z.array(z.custom<typeof reports.$inferSelect>()),
+      },
+    },
+    // Chat endpoint for asking questions about the report
+    chat: {
+      method: 'POST' as const,
+      path: '/api/chat',
+      input: z.object({
+        mode: z.enum(["patient", "clinician"]),
+        reportContext: z.string(),
+        question: z.string().min(1, "Question is required"),
+        conversationHistory: z.array(z.object({
+          role: z.enum(["user", "assistant"]),
+          content: z.string()
+        })).optional()
+      }),
+      responses: {
+        200: z.object({
+          answer: z.string()
+        }),
+        400: errorSchemas.validation,
+        500: errorSchemas.internal
       },
     }
   },

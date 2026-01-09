@@ -24,11 +24,11 @@ const features = [
 
 export default function Landing() {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-background text-foreground">
       <Header />
       
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-20 pb-32 lg:pt-32">
+      <section className="relative overflow-hidden pt-20 pb-32 lg:pt-32 bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900">
         <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <div className="max-w-4xl mx-auto text-center space-y-8">
             <motion.div
@@ -36,10 +36,10 @@ export default function Landing() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-medium text-sm mb-6">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-primary/15 text-primary font-medium text-sm mb-6 border border-primary/30">
                 AI-Powered Medical Interpretation
               </span>
-              <h1 className="text-5xl lg:text-7xl font-display font-bold text-slate-900 tracking-tight leading-[1.1]">
+              <h1 className="text-5xl lg:text-7xl font-display font-bold text-slate-50 tracking-tight leading-[1.1]">
                 Understand your medical reports <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-400">clearly</span>.
               </h1>
             </motion.div>
@@ -48,7 +48,7 @@ export default function Landing() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed"
+              className="text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed"
             >
               Upload lab results, discharge summaries, or doctor's notes. Get simple, plain-English explanations instantly.
             </motion.p>
@@ -66,7 +66,7 @@ export default function Landing() {
                 </button>
               </Link>
               <Link href="/history">
-                <button className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-lg bg-white text-slate-700 border border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300 transition-all duration-300">
+                <button className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-lg bg-slate-900/70 text-slate-100 border border-slate-600 shadow-sm hover:bg-slate-800 hover:border-slate-400 transition-all duration-300">
                   View History
                 </button>
               </Link>
@@ -75,14 +75,14 @@ export default function Landing() {
         </div>
 
         {/* Decorative background blobs */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl -z-0 pointer-events-none opacity-40">
-          <div className="absolute top-20 left-10 w-96 h-96 bg-primary/20 rounded-full blur-3xl mix-blend-multiply animate-pulse" style={{ animationDuration: '4s' }} />
-          <div className="absolute top-40 right-10 w-96 h-96 bg-cyan-400/20 rounded-full blur-3xl mix-blend-multiply animate-pulse" style={{ animationDuration: '6s', animationDelay: '1s' }} />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl -z-0 pointer-events-none opacity-60">
+          <div className="absolute top-20 left-10 w-96 h-96 bg-cyan-500/25 rounded-full blur-3xl mix-blend-screen animate-pulse" style={{ animationDuration: '4s' }} />
+          <div className="absolute top-40 right-10 w-96 h-96 bg-sky-500/25 rounded-full blur-3xl mix-blend-screen animate-pulse" style={{ animationDuration: '6s', animationDelay: '1s' }} />
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="py-24 bg-white border-t border-slate-100">
+      <section className="py-24 bg-slate-950 border-t border-slate-800">
         <div className="container mx-auto px-4 sm:px-6">
           <div className="grid md:grid-cols-3 gap-8">
             {features.map((feature, i) => (
@@ -92,13 +92,13 @@ export default function Landing() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-lg hover:border-primary/20 transition-all duration-300 group"
+                className="p-8 rounded-2xl bg-slate-900/70 border border-slate-800 hover:shadow-xl hover:border-primary/40 transition-all duration-300 group"
               >
-                <div className="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                <div className="w-12 h-12 bg-slate-900 rounded-xl shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                   {feature.icon}
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">{feature.title}</h3>
-                <p className="text-slate-500 leading-relaxed">{feature.description}</p>
+                <h3 className="text-xl font-bold text-slate-50 mb-3">{feature.title}</h3>
+                <p className="text-slate-300 leading-relaxed">{feature.description}</p>
               </motion.div>
             ))}
           </div>
@@ -106,16 +106,16 @@ export default function Landing() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-slate-900 text-slate-400 py-12">
+      <footer className="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
         <div className="container mx-auto px-4 sm:px-6 text-center">
           <div className="flex items-center justify-center gap-2 mb-8">
             <Stethoscope className="w-6 h-6 text-primary" />
             <span className="font-display font-bold text-xl text-white">MediClear</span>
           </div>
-          <p className="max-w-md mx-auto text-sm mb-8">
+          <p className="max-w-md mx-auto text-sm mb-8 text-slate-400">
             MediClear uses advanced AI to simplify medical documents. It is an educational tool and does not provide medical diagnosis or treatment advice.
           </p>
-          <div className="text-xs text-slate-600">
+          <div className="text-xs text-slate-500">
             © 2024 MediClear Analysis. All rights reserved.
           </div>
         </div>

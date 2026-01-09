@@ -9,39 +9,39 @@
   --font-sans: 'Inter', sans-serif;
   --font-display: 'DM Sans', sans-serif;
 
-  /* Clean White Background */
-  --background: 210 40% 98%;
-  --foreground: 222 47% 11%;
+  /* Dark Navy Background (matches loading screen) */
+  --background: 222 47% 5%;        /* slate-950 */
+  --foreground: 210 40% 98%;       /* near-white */
 
-  /* Trustworthy Blue (Primary) */
-  --primary: 217 91% 60%;
+  /* Teal / Cyan Accent (Primary) */
+  --primary: 190 90% 55%;          /* cyan / teal */
   --primary-foreground: 210 40% 98%;
 
-  /* Calming Teal (Secondary) */
-  --secondary: 176 61% 19%;
+  /* Deep Blue Secondary */
+  --secondary: 199 89% 48%;
   --secondary-foreground: 210 40% 98%;
 
-  /* Subtle Surfaces */
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
+  /* Dark Surfaces */
+  --card: 222 47% 8%;              /* slate-900 */
+  --card-foreground: 210 40% 96%;
   
-  --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
+  --popover: 222 47% 7%;
+  --popover-foreground: 210 40% 96%;
 
-  /* Accents */
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
+  /* Muted / Subtle Text */
+  --muted: 217 33% 12%;
+  --muted-foreground: 215 20% 70%;
   
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222.2 47.4% 11.2%;
+  --accent: 199 89% 48%;
+  --accent-foreground: 210 40% 98%;
 
   /* Semantic Colors */
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
 
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 221.2 83.2% 53.3%;
+  --border: 215 27% 23%;
+  --input: 215 27% 23%;
+  --ring: 190 90% 55%;
   
   --radius: 0.75rem;
 }
@@ -63,7 +63,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    @apply font-bold tracking-tight text-slate-900;
+    @apply font-bold tracking-tight text-slate-50;
   }
 }
 
@@ -75,5 +75,5 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+  @apply bg-slate-700 rounded-full hover:bg-slate-500 transition-colors;
 }

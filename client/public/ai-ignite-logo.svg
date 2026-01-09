@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300">
+  <defs>
+    <linearGradient id="flameGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#5FFFED;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#00DDFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0066DD;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="circuitGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00AAFF;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#0066DD;stop-opacity:0.8" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Flame/Brain Icon -->
+  <g transform="translate(40, 80)">
+    <!-- Outer flame shape -->
+    <path d="M 60 120 Q 40 100, 45 70 Q 50 50, 60 55 Q 65 35, 75 50 Q 80 30, 90 45 Q 95 25, 105 45 Q 110 35, 115 50 Q 120 40, 125 60 Q 130 80, 120 100 Q 110 110, 100 100 Q 95 115, 85 100 Q 75 110, 65 105 Q 60 115, 60 120 Z" 
+          fill="url(#flameGradient)" opacity="0.9"/>
+    
+    <!-- Inner flame detail -->
+    <path d="M 70 105 Q 60 90, 65 70 Q 70 55, 78 62 Q 83 45, 90 58 Q 95 50, 100 62 Q 105 55, 110 68 Q 115 80, 108 95 Q 100 100, 92 92 Q 85 100, 78 95 Q 72 100, 70 105 Z" 
+          fill="#00FFFF" opacity="0.6"/>
+    
+    <!-- Circuit lines -->
+    <line x1="120" y1="60" x2="150" y2="60" stroke="url(#circuitGradient)" stroke-width="3"/>
+    <line x1="150" y1="60" x2="150" y2="40" stroke="url(#circuitGradient)" stroke-width="3"/>
+    <circle cx="150" cy="40" r="5" fill="#00AAFF"/>
+    
+    <line x1="125" y1="75" x2="160" y2="75" stroke="url(#circuitGradient)" stroke-width="3"/>
+    <circle cx="160" cy="75" r="5" fill="#00DDFF"/>
+    
+    <line x1="130" y1="90" x2="170" y2="90" stroke="url(#circuitGradient)" stroke-width="3"/>
+    <line x1="170" y1="90" x2="170" y2="110" stroke="url(#circuitGradient)" stroke-width="3"/>
+    <circle cx="170" cy="110" r="5" fill="#0066DD"/>
+    
+    <!-- Circuit nodes in flame -->
+    <circle cx="75" cy="65" r="4" fill="#5FFFED" opacity="0.8"/>
+    <circle cx="90" cy="55" r="4" fill="#00DDFF" opacity="0.8"/>
+    <circle cx="105" cy="65" r="4" fill="#00AAFF" opacity="0.8"/>
+    <circle cx="95" cy="80" r="3" fill="#5FFFED" opacity="0.8"/>
+    
+    <!-- Triangle symbol -->
+    <path d="M 65 75 L 75 85 L 55 85 Z" fill="none" stroke="#00FFFF" stroke-width="2" opacity="0.7"/>
+  </g>
+  
+  <!-- AI Ignite Text -->
+  <text x="280" y="165" font-family="'Outfit', 'Arial', sans-serif" font-size="90" font-weight="700" fill="white" letter-spacing="-2">
+    AI Ignite
+  </text>
+  
+  <!-- Dot accent on 'i' -->
+  <circle cx="635" cy="125" r="8" fill="#00DDFF"/>
+  
+  <!-- Subtitle -->
+  <text x="280" y="210" font-family="'Outfit', 'Arial', sans-serif" font-size="24" font-weight="400" fill="#CCCCCC" letter-spacing="8">
+    NATIONAL GEN AI HACKATHON
+  </text>
+</svg>

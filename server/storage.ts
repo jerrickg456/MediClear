@@ -12,11 +12,19 @@ export interface IStorage {
 
 export class DatabaseStorage implements IStorage {
   async createReport(report: InsertReport): Promise<Report> {
+    if (!db) {
+      console.log("Database not configured, skipping report storage");
+      return { id: 0, ...report, createdAt: new Date() } as Report;
+    }
     const [newReport] = await db.insert(reports).values(report).returning();
     return newReport;
   }
 
   async getReports(): Promise<Report[]> {
+    if (!db) {
+      console.log("Database not configured, returning empty reports");
+      return [];
+    }
     return await db.select().from(reports).orderBy(reports.createdAt);
   }
 }
